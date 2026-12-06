@@ -121,6 +121,10 @@ knows the address.
 
 No bird data is stored in this repository; each installation downloads it.
 
+## Icon
+
+The integration icon ships in `custom_components/birddex/brand/` and shows in Home Assistant 2026.3 and newer.
+
 ## Development
 
 ```sh
