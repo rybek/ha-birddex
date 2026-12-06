@@ -1,0 +1,51 @@
+mark_seen:
+  fields:
+    scientific_name:
+      required: true
+      example: Cyanistes caeruleus
+      selector:
+        text:
+    seen:
+      default: true
+      selector:
+        boolean:
+    date:
+      selector:
+        date:
+    note:
+      selector:
+        text:
+
+rebuild_species_list:
+
+set_birda_link:
+  fields:
+    scientific_name:
+      required: true
+      example: Cyanistes caeruleus
+      selector:
+        text:
+    url:
+      example: https://app.birda.org/species-guide/23385/Eurasian_Blue_Tit
+      selector:
+        text:
+          type: url
+
+import_legacy:
+  fields:
+    sensor:
+      default: sensor.birddex
+      selector:
+        text:
+    seen_sensor:
+      default: sensor.birddex_seen
+      selector:
+        text:
+    archive_folder:
+      default: /config/www/images/archive
+      selector:
+        text:
+    photos_folder:
+      default: /config/www/images
+      selector:
+        text:

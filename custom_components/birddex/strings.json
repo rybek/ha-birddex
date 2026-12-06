@@ -1,0 +1,154 @@
+{
+  "title": "Birddex",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Birddex",
+        "description": "Collect the birds visiting your Birdfy feeder. After setup, Birddex downloads the list of birds recorded around you (takes a few minutes) and adds a Birddex panel to the sidebar.",
+        "data": {
+          "event_entities": "Birdfy visit events",
+          "language": "Language",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "radius": "Area radius",
+          "min_confidence": "Minimum recognition confidence",
+          "since": "Use bird records since year",
+          "min_records": "Minimum records per species"
+        },
+        "data_description": {
+          "event_entities": "One or more `event.*_bird_visit` entities from the Birdfy integration. The visit photo entity is found automatically.",
+          "language": "Language of the Birddex panel and bird names. Automatic follows each user's Home Assistant language.",
+          "radius": "Species recorded within this distance (GBIF data) form your local list.",
+          "min_confidence": "Visits recognised with lower confidence are ignored (0–1).",
+          "min_records": "Drops one-off vagrants from the list."
+        }
+      }
+    },
+    "error": {
+      "no_events": "Select at least one Birdfy visit event entity.",
+      "no_image_entity": "No visit photo (image) entity found for one of the selected events. Is it a Birdfy `_bird_visit` entity?"
+    },
+    "abort": {
+      "single_instance_allowed": "Birddex is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Birddex",
+        "data": {
+          "event_entities": "Birdfy visit events",
+          "language": "Language",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "radius": "Area radius",
+          "min_confidence": "Minimum recognition confidence",
+          "since": "Use bird records since year",
+          "min_records": "Minimum records per species"
+        },
+        "data_description": {
+          "event_entities": "One or more `event.*_bird_visit` entities from the Birdfy integration. The visit photo entity is found automatically.",
+          "language": "Language of the Birddex panel and bird names. Automatic follows each user's Home Assistant language.",
+          "radius": "Species recorded within this distance (GBIF data) form your local list.",
+          "min_confidence": "Visits recognised with lower confidence are ignored (0–1).",
+          "min_records": "Drops one-off vagrants from the list."
+        }
+      }
+    },
+    "error": {
+      "no_events": "Select at least one Birdfy visit event entity.",
+      "no_image_entity": "No visit photo (image) entity found for one of the selected events."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "auto": "Automatic",
+        "pl": "Polski",
+        "en": "English"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "species_caught": {
+        "name": "Species caught"
+      },
+      "species_seen": {
+        "name": "Species seen"
+      },
+      "species_list": {
+        "name": "Species list",
+        "state": {
+          "idle": "Ready",
+          "building": "Downloading",
+          "error": "Error"
+        }
+      }
+    }
+  },
+  "services": {
+    "mark_seen": {
+      "name": "Mark bird as seen",
+      "description": "Add (or remove) a bird seen without the camera, e.g. through binoculars.",
+      "fields": {
+        "scientific_name": {
+          "name": "Scientific name",
+          "description": "Cyanistes caeruleus"
+        },
+        "seen": {
+          "name": "Seen",
+          "description": "Turn off to remove the mark."
+        },
+        "date": {
+          "name": "Date",
+          "description": "When you saw it (default: today)."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Where / how."
+        }
+      }
+    },
+    "rebuild_species_list": {
+      "name": "Rebuild species list",
+      "description": "Download the local species list again (GBIF + BirdNET+). Runs in the background for a few minutes."
+    },
+    "set_birda_link": {
+      "name": "Set Birda link",
+      "description": "Link a species to its page in the Birda species guide.",
+      "fields": {
+        "scientific_name": {
+          "name": "Scientific name",
+          "description": "Cyanistes caeruleus"
+        },
+        "url": {
+          "name": "URL",
+          "description": "https://app.birda.org/species-guide/..."
+        }
+      }
+    },
+    "import_legacy": {
+      "name": "Import history",
+      "description": "One-time import from the YAML version of Birddex (sensors) and from a folder of archived visit photos.",
+      "fields": {
+        "sensor": {
+          "name": "Visits sensor",
+          "description": "sensor.birddex"
+        },
+        "seen_sensor": {
+          "name": "Seen sensor",
+          "description": "sensor.birddex_seen"
+        },
+        "archive_folder": {
+          "name": "Archive folder",
+          "description": "Subfolders per species with YYYYMMDD_HHMMSS.jpg files."
+        },
+        "photos_folder": {
+          "name": "Photos folder",
+          "description": "Latest photo per species (<species>.jpg)."
+        }
+      }
+    }
+  }
+}

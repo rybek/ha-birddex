@@ -1,0 +1,154 @@
+{
+  "title": "Birddex",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Birddex",
+        "description": "Kolekcjonuj ptaki odwiedzające karmnik Birdfy. Po konfiguracji Birddex pobierze listę ptaków z Twojej okolicy (kilka minut) i doda panel Birddex w menu bocznym.",
+        "data": {
+          "event_entities": "Zdarzenia wizyt Birdfy",
+          "language": "Język",
+          "latitude": "Szerokość geograficzna",
+          "longitude": "Długość geograficzna",
+          "radius": "Promień okolicy",
+          "min_confidence": "Minimalna pewność rozpoznania",
+          "since": "Uwzględniaj obserwacje od roku",
+          "min_records": "Minimalna liczba obserwacji gatunku"
+        },
+        "data_description": {
+          "event_entities": "Jedna lub więcej encji `event.*_bird_visit` z integracji Birdfy. Encja zdjęcia wizyty zostanie znaleziona automatycznie.",
+          "language": "Język panelu Birddex i nazw ptaków. Automatyczny – zgodnie z językiem Home Assistant każdego użytkownika.",
+          "radius": "Gatunki zaobserwowane w tej odległości (dane GBIF) tworzą lokalną listę.",
+          "min_confidence": "Wizyty rozpoznane z mniejszą pewnością są pomijane (0–1).",
+          "min_records": "Usuwa z listy przypadkowych, jednorazowych gości."
+        }
+      }
+    },
+    "error": {
+      "no_events": "Wybierz co najmniej jedną encję wizyt Birdfy.",
+      "no_image_entity": "Nie znaleziono encji zdjęcia wizyty (image) dla jednego z wybranych zdarzeń. Czy to encja Birdfy `_bird_visit`?"
+    },
+    "abort": {
+      "single_instance_allowed": "Birddex jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Birddex",
+        "data": {
+          "event_entities": "Zdarzenia wizyt Birdfy",
+          "language": "Język",
+          "latitude": "Szerokość geograficzna",
+          "longitude": "Długość geograficzna",
+          "radius": "Promień okolicy",
+          "min_confidence": "Minimalna pewność rozpoznania",
+          "since": "Uwzględniaj obserwacje od roku",
+          "min_records": "Minimalna liczba obserwacji gatunku"
+        },
+        "data_description": {
+          "event_entities": "Jedna lub więcej encji `event.*_bird_visit` z integracji Birdfy. Encja zdjęcia wizyty zostanie znaleziona automatycznie.",
+          "language": "Język panelu Birddex i nazw ptaków. Automatyczny – zgodnie z językiem Home Assistant każdego użytkownika.",
+          "radius": "Gatunki zaobserwowane w tej odległości (dane GBIF) tworzą lokalną listę.",
+          "min_confidence": "Wizyty rozpoznane z mniejszą pewnością są pomijane (0–1).",
+          "min_records": "Usuwa z listy przypadkowych, jednorazowych gości."
+        }
+      }
+    },
+    "error": {
+      "no_events": "Wybierz co najmniej jedną encję wizyt Birdfy.",
+      "no_image_entity": "Nie znaleziono encji zdjęcia wizyty dla jednego z wybranych zdarzeń."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "auto": "Automatyczny",
+        "pl": "Polski",
+        "en": "English"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "species_caught": {
+        "name": "Złapane gatunki"
+      },
+      "species_seen": {
+        "name": "Widziane gatunki"
+      },
+      "species_list": {
+        "name": "Lista gatunków",
+        "state": {
+          "idle": "Gotowa",
+          "building": "Pobieranie",
+          "error": "Błąd"
+        }
+      }
+    }
+  },
+  "services": {
+    "mark_seen": {
+      "name": "Oznacz ptaka jako widzianego",
+      "description": "Dodaje (lub usuwa) ptaka widzianego bez kamery, np. przez lornetkę.",
+      "fields": {
+        "scientific_name": {
+          "name": "Nazwa łacińska",
+          "description": "Cyanistes caeruleus"
+        },
+        "seen": {
+          "name": "Widziany",
+          "description": "Wyłącz, aby usunąć oznaczenie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Kiedy (domyślnie dziś)."
+        },
+        "note": {
+          "name": "Notatka",
+          "description": "Gdzie / jak."
+        }
+      }
+    },
+    "rebuild_species_list": {
+      "name": "Przebuduj listę gatunków",
+      "description": "Ponownie pobiera listę gatunków z okolicy (GBIF + BirdNET+). Działa w tle kilka minut."
+    },
+    "set_birda_link": {
+      "name": "Ustaw link do Birda",
+      "description": "Przypisuje gatunkowi stronę w przewodniku Birda.",
+      "fields": {
+        "scientific_name": {
+          "name": "Nazwa łacińska",
+          "description": "Cyanistes caeruleus"
+        },
+        "url": {
+          "name": "URL",
+          "description": "https://app.birda.org/species-guide/..."
+        }
+      }
+    },
+    "import_legacy": {
+      "name": "Importuj historię",
+      "description": "Jednorazowy import z wersji YAML Birddexu (sensory) i z folderu archiwalnych zdjęć wizyt.",
+      "fields": {
+        "sensor": {
+          "name": "Sensor wizyt",
+          "description": "sensor.birddex"
+        },
+        "seen_sensor": {
+          "name": "Sensor widzianych",
+          "description": "sensor.birddex_seen"
+        },
+        "archive_folder": {
+          "name": "Folder archiwum",
+          "description": "Podfoldery gatunków z plikami RRRRMMDD_GGMMSS.jpg."
+        },
+        "photos_folder": {
+          "name": "Folder zdjęć",
+          "description": "Ostatnie zdjęcie gatunku (<gatunek>.jpg)."
+        }
+      }
+    }
+  }
+}

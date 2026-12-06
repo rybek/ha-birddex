@@ -1,0 +1,14 @@
+{
+  "domain": "birddex",
+  "name": "Birddex",
+  "codeowners": ["@rybek"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend", "panel_custom", "image", "websocket_api"],
+  "documentation": "https://github.com/rybek/ha-birddex",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/rybek/ha-birddex/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
