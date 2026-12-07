@@ -146,7 +146,7 @@
         },
         "photos_folder": {
           "name": "Folder zdjęć",
-          "description": "Ostatnie zdjęcie gatunku (<gatunek>.jpg)."
+          "description": "Ostatnie zdjęcie gatunku (nazwa_gatunku.jpg)."
         }
       }
     }

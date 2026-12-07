@@ -146,7 +146,7 @@
         },
         "photos_folder": {
           "name": "Photos folder",
-          "description": "Latest photo per species (<species>.jpg)."
+          "description": "Latest photo per species (species_name.jpg)."
         }
       }
     }
