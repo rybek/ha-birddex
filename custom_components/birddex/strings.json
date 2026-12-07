@@ -124,7 +124,7 @@
         },
         "url": {
           "name": "URL",
-          "description": "https://app.birda.org/species-guide/..."
+          "description": "Link to the species page in the Birda species guide."
         }
       }
     },
