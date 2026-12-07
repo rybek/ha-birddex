@@ -35,6 +35,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         # photos change under the same name; the panel adds ?v=... itself
         StaticPathConfig(FILES_URL, str(data_dir), False),
     ])
+    # the dashboard card loads on every dashboard, no manual resource needed
+    frontend.add_extra_js_url(hass, f"{FRONTEND_URL}/birddex-card.js?v={VERSION}")
     async_register_websocket(hass)
     _register_services(hass)
     return True

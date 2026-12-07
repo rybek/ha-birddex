@@ -1,7 +1,7 @@
 """Constants for Birddex."""
 
 DOMAIN = "birddex"
-VERSION = "0.1.0"
+VERSION = "0.1.2"
 
 # config keys
 CONF_EVENT_ENTITIES = "event_entities"

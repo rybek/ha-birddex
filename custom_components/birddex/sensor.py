@@ -47,6 +47,8 @@ class CaughtSensor(_Base):
     _attr_icon = "mdi:bird"
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = "species"
+    # the per-bird list is for dashboards, not worth storing in history
+    _unrecorded_attributes = frozenset({"birds"})
 
     def __init__(self, m: Birddex) -> None:
         super().__init__(m, "species_caught")
@@ -68,7 +70,32 @@ class CaughtSensor(_Base):
             "last_visitor": self.m.last_visitor,
             "last_new_species": self.m.last_new,
             "total_visits": sum(int(b.get("count", 0)) for b in self.m.birds.values()),
+            "birds": self._birds(dex),
         }
+
+    def _birds(self, dex: dict[str, dict]) -> dict[str, dict[str, Any]]:
+        """Caught birds for dashboard cards, newest visit first."""
+        out = {}
+        for b in sorted(self.m.birds.values(), key=lambda x: x.get("last_seen") or "", reverse=True):
+            sp = dex.get(b.get("scientific") or "") or {}
+            names = sp.get("names") or {}
+            photo = self.m.files_url(b.get("photo"))
+            if photo and b.get("photo_ts"):
+                photo += "?v=" + str(b["photo_ts"]).replace(":", "").replace("+", "")
+            out[b["name"]] = {
+                "name_pl": names.get("pl") or b.get("name_local"),
+                "name_en": names.get("en") or b.get("name"),
+                "name_local": b.get("name_local"),
+                "scientific": b.get("scientific"),
+                "no": sp.get("no"),
+                "tier": sp.get("tier"),
+                "feeder": sp.get("feeder"),
+                "count": b.get("count"),
+                "first_seen": b.get("first_seen"),
+                "last_seen": b.get("last_seen"),
+                "photo": photo,
+            }
+        return out
 
 
 class SeenSensor(_Base):

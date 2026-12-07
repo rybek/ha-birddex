@@ -96,6 +96,11 @@ async def test_visits_accumulate_and_photos_saved(hass: HomeAssistant):
     assert caught.state == "2"
     assert caught.attributes["feeder_collected"] == 2
     assert caught.attributes["total_visits"] == 3
+    birds = caught.attributes["birds"]
+    assert list(birds) == ["Eurasian Blue Tit", "Great Tit"]  # newest visit first
+    blue = birds["Eurasian Blue Tit"]
+    assert blue["name_pl"] == "Modraszka zwyczajna" and blue["count"] == 2
+    assert blue["photo"].startswith("/birddex_files/photos/eurasian_blue_tit.jpg?v=")
 
 
 async def test_filters(hass: HomeAssistant):
@@ -191,3 +196,7 @@ async def test_panel_and_static_files(hass: HomeAssistant, hass_client):
     client = await hass_client()
     resp = await client.get("/birddex_frontend/birddex-panel.js")
     assert resp.status == 200
+    resp = await client.get("/birddex_frontend/birddex-card.js")
+    assert resp.status == 200
+    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL
+    assert any("birddex-card.js" in u for u in hass.data[DATA_EXTRA_MODULE_URL].urls)

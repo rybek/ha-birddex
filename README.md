@@ -55,11 +55,28 @@ shown in the panel and in `sensor.birddex_species_list`). **Birddex** appears in
 
 Change them later under the integration's **Configure** button.
 
+## Dashboard card
+
+Birddex adds a `custom:birddex-card` to every dashboard automatically (no resource to add).
+Find it as **Birddex** in the card picker, or in YAML:
+
+```yaml
+type: custom:birddex-card
+show: caught        # caught | collected (caught + seen) | seen | feeder (all feeder birds, uncaught greyed out)
+sort: recent        # recent | visits | number
+limit: 9
+columns: 3
+title: Birddex      # optional
+show_header: true
+```
+
+Clicking the card opens the Birddex panel.
+
 ## Entities and events
 
 | Entity | |
 |---|---|
-| `sensor.birddex_species_caught` | species caught by the camera; attributes: species in area, collected, feeder progress, last visitor, last new species, total visits |
+| `sensor.birddex_species_caught` | species caught by the camera; attributes: species in area, collected, feeder progress, last visitor, last new species, total visits, and `birds` (each caught bird with names, visits, first/last visit and photo URL, newest first; not stored in history) |
 | `sensor.birddex_species_seen` | species marked as seen |
 | `sensor.birddex_species_list` | `idle` / `building` / `error`, with progress and area |
 
